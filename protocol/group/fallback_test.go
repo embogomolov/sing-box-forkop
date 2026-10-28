@@ -547,7 +547,7 @@ func TestFallbackJudgesAURLTestMemberAfterItsOwnTest(t *testing.T) {
 	dead := newFallbackHealthTestOutbound("dead", false)
 	alive := newFallbackHealthTestOutbound("alive", true)
 	manager := &testOutboundManager{outbounds: map[string]adapter.Outbound{dead.Tag(): dead, alive.Tag(): alive}}
-	group, err := NewURLTestGroup(context.Background(), manager, log.NewNOPFactory().NewLogger("test"), []adapter.Outbound{dead, alive}, "http://health.test/generate_204", nil, 0, 0, 0, false)
+	group, err := NewURLTestGroup(context.Background(), manager, log.NewNOPFactory().NewLogger("test"), []adapter.Outbound{dead, alive}, []string{"http://health.test/generate_204"}, nil, 0, 0, 0, false)
 	if err != nil {
 		t.Fatal(err)
 	}
